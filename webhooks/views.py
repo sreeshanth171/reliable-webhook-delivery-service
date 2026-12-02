@@ -30,11 +30,12 @@ from django.shortcuts import get_object_or_404
 from django.db.models import Count, Sum, Q
 
 from django.db import connection
+from django.views.decorators.http import require_GET
 
 
 
 
-
+@require_GET
 def health_check(request):
     try:
         connection.ensure_connection()
@@ -54,7 +55,6 @@ def health_check(request):
             },
             status=503,
         )
-
 
 class WebhookEndpointListCreateView(generics.ListCreateAPIView):
     permission_classes = [HasAPIKey]

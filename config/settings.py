@@ -21,18 +21,17 @@ load_dotenv(BASE_DIR / ".env")
 # SECURITY SETTINGS
 # --------------------------------------------------
 
-SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-development-only-key"
-)
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+if not SECRET_KEY:
+    raise ValueError("DJANGO_SECRET_KEY environment variable is not set.")
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "host.docker.internal",
-]
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,host.docker.internal"
+).split(",")
 
 
 # --------------------------------------------------

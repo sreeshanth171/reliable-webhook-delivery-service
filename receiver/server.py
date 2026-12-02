@@ -61,7 +61,7 @@ class WebhookReceiver(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 9000), WebhookReceiver)
+    server = HTTPServer(("0.0.0.0", 9000), WebhookReceiver)
 
     print("Local webhook receiver running at http://127.0.0.1:9000")
     print("Press CTRL+C to stop.")
