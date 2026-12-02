@@ -1,0 +1,8 @@
+Django
+djangorestframework
+psycopg[binary]
+python-dotenv
+httpx
+pytest
+pytest-django
+locust
